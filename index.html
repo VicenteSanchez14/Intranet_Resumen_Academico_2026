@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INACAP - Intranet Estudiante | Información Académica</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #ededed;
+      color: #333333;
+      font-size: 13px;
+      line-height: 1.4;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Red Accent Header */
+    .top-header {
+      background-color: #ffffff;
+      border-top: 3px solid #d41411;
+      border-bottom: 2px solid #d41411;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+
+    .top-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* INACAP Logo */
+    .inacap-logo {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .inacap-badge {
+      background-color: #d41411;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 19px;
+      letter-spacing: -0.5px;
+      padding: 2px 10px 3px 9px;
+      border-radius: 3px;
+      font-family: "Arial Black", Arial, sans-serif;
+      text-transform: lowercase;
+      display: flex;
+      align-items: center;
+      user-select: none;
+    }
+
+    .header-portal-title {
+      font-size: 15px;
+      font-weight: 400;
+      color: #333333;
+      margin-left: 2px;
+    }
+
+    .top-header-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #4a4a4a;
+      letter-spacing: 0.3px;
+    }
+
+    .user-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #555555;
+      padding: 4px;
+      border-radius: 4px;
+      transition: background 0.15s;
+    }
+
+    .icon-btn:hover {
+      background-color: #f0f0f0;
+      color: #222;
+    }
+
+    /* Main Container */
+    .main-wrapper {
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 12px 18px 40px;
+      flex: 1;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      font-size: 11px;
+      color: #888888;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .breadcrumb a {
+      color: #888888;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .breadcrumb .active {
+      color: #d41411;
+      font-weight: 500;
+    }
+
+    /* Card Panels */
+    .card-panel {
+      background: #ffffff;
+      border: 1px solid #d5d8db;
+      border-radius: 5px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      margin-bottom: 18px;
+      padding: 16px 20px 22px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 4px;
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 17.5px;
+      font-weight: 700;
+      color: #2b2b2b;
+      margin: 0;
+    }
+
+    .card-title-separator {
+      color: #999999;
+      font-weight: 300;
+      font-size: 17px;
+    }
+
+    .card-period {
+      font-size: 17px;
+      font-weight: 600;
+      color: #333333;
+    }
+
+    .link-ver-horario {
+      font-size: 11.5px;
+      color: #555555;
+      text-decoration: underline;
+      margin-left: 6px;
+      cursor: pointer;
+    }
+
+    .link-ver-horario:hover {
+      color: #000000;
+    }
+
+    .btn-cambiar {
+      background-color: #4a4a4a;
+      color: #ffffff;
+      border: none;
+      border-radius: 18px;
+      padding: 6px 16px;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn-cambiar:hover {
+      background-color: #333333;
+    }
+
+    /* Resumen Table */
+    .resumen-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .resumen-table th {
+      font-size: 10px;
+      font-weight: 700;
+      color: #777777;
+      text-transform: uppercase;
+      padding: 8px 10px 10px;
+      border-bottom: 1px solid #e2e4e6;
+      letter-spacing: 0.2px;
+      vertical-align: bottom;
+    }
+
+    .resumen-table th.col-ramo {
+      text-align: left;
+      width: 28%;
+      padding-left: 8px;
+    }
+
+    .resumen-table th.col-nota {
+      text-align: center;
+      width: 11%;
+    }
+
+    .resumen-table th.col-prom {
+      text-align: center;
+      width: 14%;
+      line-height: 1.25;
+    }
+
+    .resumen-table th.col-asistencia {
+      text-align: left;
+      width: 25%;
+      line-height: 1.25;
+      padding-left: 15px;
+    }
+
+    .resumen-table th.col-docente {
+      text-align: left;
+      width: 22%;
+      padding-left: 15px;
+    }
+
+    .resumen-table tbody tr {
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+
+    .resumen-table tbody tr:hover {
+      background-color: #f7f9fa;
+    }
+
+    .resumen-table tbody tr.row-selected {
+      background-color: #e5e9ec !important;
+    }
+
+    .resumen-table td {
+      padding: 12px 10px;
+      border-bottom: 1px solid #f1f2f4;
+      vertical-align: middle;
+    }
+
+    .resumen-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .ramo-nombre {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #2b2b2b;
+      margin-bottom: 2px;
+      padding-left: 4px;
+    }
+
+    .ramo-codigo {
+      font-size: 10.5px;
+      color: #888888;
+      font-weight: 500;
+      text-transform: uppercase;
+      padding-left: 4px;
+    }
+
+    .nota-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #2b2b2b;
+      position: relative;
+    }
+
+    .info-dot-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .info-dot {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      background-color: #333333;
+      color: #ffffff;
+      border-radius: 50%;
+      font-size: 9px;
+      font-weight: bold;
+      text-align: center;
+      line-height: 14px;
+      cursor: pointer;
+    }
+
+    /* Tooltip popup */
+    .info-dot-wrap .tooltip-box {
+      visibility: hidden;
+      opacity: 0;
+      position: absolute;
+      bottom: 125%;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #555555;
+      color: #ffffff;
+      text-align: center;
+      padding: 5px 9px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 500;
+      white-space: nowrap;
+      z-index: 10;
+      transition: opacity 0.2s;
+      pointer-events: none;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .info-dot-wrap .tooltip-box::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      margin-left: -4px;
+      border-width: 4px;
+      border-style: solid;
+      border-color: #555555 transparent transparent transparent;
+    }
+
+    .info-dot-wrap:hover .tooltip-box {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .promedio-val {
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #666666;
+    }
+
+    /* Asistencia Progress */
+    .asistencia-container {
+      padding-left: 15px;
+      padding-right: 15px;
+    }
+
+    .asistencia-header {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 4px;
+    }
+
+    .asistencia-porcentaje {
+      font-size: 12px;
+      font-weight: 700;
+      color: #333333;
+    }
+
+    .progress-bar-bg {
+      background-color: #e5e8ea;
+      height: 4.5px;
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 5px;
+      width: 100%;
+    }
+
+    .progress-bar-fill {
+      background-color: #4caf50;
+      height: 100%;
+      border-radius: 3px;
+    }
+
+    .asistencia-subtext {
+      font-size: 10px;
+      color: #888888;
+      white-space: nowrap;
+    }
+
+    /* Docente Cell */
+    .docente-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-left: 15px;
+    }
+
+    .docente-avatar {
+      width: 26px;
+      height: 26px;
+      background-color: #555555;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .docente-avatar svg {
+      width: 16px;
+      height: 16px;
+      fill: #ffffff;
+    }
+
+    .docente-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .docente-nombre {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #333333;
+      line-height: 1.3;
+    }
+
+    .docente-email {
+      font-size: 11px;
+      color: #0070ba;
+      text-decoration: underline;
+      line-height: 1.3;
+    }
+
+    .docente-email:hover {
+      color: #004c80;
+    }
+
+    /* =========================================
+       DETALLE DEL RAMO (PANEL EXPANDIBLE)
+       ========================================= */
+    .detalle-ramo-card {
+      display: none; /* toggled via JS */
+      background: #ffffff;
+      border: 1px solid #d5d8db;
+      border-radius: 5px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      margin-bottom: 18px;
+      padding: 16px 20px 20px;
+      animation: fadeIn 0.2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .detalle-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .detalle-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #2b2b2b;
+      margin: 0;
+    }
+
+    .detalle-header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge-proxima-eval {
+      background-color: #f58220;
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 4px;
+      user-select: none;
+    }
+
+    .btn-close-detalle {
+      background: none;
+      border: none;
+      font-size: 18px;
+      font-weight: 400;
+      color: #999999;
+      cursor: pointer;
+      line-height: 1;
+      padding: 2px 4px;
+      border-radius: 3px;
+      transition: color 0.15s;
+    }
+
+    .btn-close-detalle:hover {
+      color: #333333;
+    }
+
+    /* Tabs */
+    .detalle-tabs-container {
+      display: flex;
+      width: 100%;
+      border-bottom: 1px solid #d5d8db;
+      margin-bottom: 14px;
+    }
+
+    .detalle-tab-btn {
+      flex: 1;
+      padding: 9px 12px;
+      font-size: 12px;
+      border: none;
+      cursor: pointer;
+      text-align: center;
+      background-color: #f5f6f7;
+      color: #555555;
+      font-weight: 500;
+      transition: all 0.15s;
+      border-top: 1px solid #d5d8db;
+      border-right: 1px solid #d5d8db;
+    }
+
+    .detalle-tab-btn:first-child {
+      border-left: 1px solid #d5d8db;
+    }
+
+    .detalle-tab-btn.active {
+      background-color: #ffffff;
+      color: #2b2b2b;
+      font-weight: 700;
+      border-bottom: 3px solid #d41411;
+      margin-bottom: -1px;
+    }
+
+    .detalle-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      margin-bottom: 12px;
+      color: #333333;
+    }
+
+    .detalle-meta-docente {
+      font-weight: 700;
+    }
+
+    .detalle-meta-fecha {
+      font-weight: 700;
+    }
+
+    /* Table Evaluations */
+    .evaluaciones-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14px;
+    }
+
+    .evaluaciones-table th {
+      border: 1px solid #dcdfe3;
+      background-color: #ffffff;
+      padding: 8px 10px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #444444;
+      text-align: left;
+      text-transform: uppercase;
+    }
+
+    .evaluaciones-table td {
+      border: 1px solid #dcdfe3;
+      padding: 9px 10px;
+      font-size: 11.5px;
+      color: #333333;
+      vertical-align: middle;
+      background-color: #ffffff;
+    }
+
+    .evaluaciones-table td.col-eval-nota {
+      font-weight: 700;
+      color: #2b2b2b;
+    }
+
+    /* Bottom Summary of Course */
+    .detalle-summary-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 6px;
+    }
+
+    .detalle-summary-text {
+      font-size: 11.5px;
+      color: #2b2b2b;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .btn-imprimir {
+      background-color: #4a4a4a;
+      color: #ffffff;
+      border: none;
+      border-radius: 18px;
+      padding: 6px 18px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.15s;
+    }
+
+    .btn-imprimir:hover {
+      background-color: #333333;
+    }
+
+    .btn-imprimir svg {
+      width: 14px;
+      height: 14px;
+      fill: #ffffff;
+    }
+
+    /* Asistencia Tab Content */
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Horario Card */
+    .btn-hoy {
+      background-color: #e2e2e2;
+      color: #444444;
+      border: none;
+      border-radius: 12px;
+      padding: 3px 14px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-left: 8px;
+      transition: background 0.15s;
+    }
+
+    .btn-hoy:hover {
+      background-color: #d4d4d4;
+    }
+
+    .horario-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .horario-fecha {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #333333;
+      user-select: none;
+    }
+
+    .nav-circle-btn {
+      width: 22px;
+      height: 22px;
+      background-color: #555555;
+      color: #ffffff;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: bold;
+      transition: background 0.15s, transform 0.1s;
+      user-select: none;
+    }
+
+    .nav-circle-btn:hover {
+      background-color: #333333;
+    }
+
+    .nav-circle-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* Schedule Grid Table */
+    .horario-grid-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      margin-top: 6px;
+    }
+
+    .horario-grid-table th {
+      border: 1px solid #dcdfe3;
+      padding: 8px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #444444;
+      text-align: center;
+      background-color: #ffffff;
+      text-transform: uppercase;
+      user-select: none;
+    }
+
+    .horario-grid-table th.col-time {
+      width: 90px;
+      background-color: #ffffff;
+      border-left: none;
+      border-top: none;
+    }
+
+    .horario-grid-table td {
+      border: 1px solid #dcdfe3;
+      height: 31px;
+      text-align: center;
+      vertical-align: middle;
+      font-size: 10.5px;
+      padding: 2px 4px;
+      background-color: #ffffff;
+    }
+
+    .horario-grid-table td.col-time-cell {
+      font-size: 10px;
+      color: #666666;
+      font-weight: 500;
+      border-left: none;
+      background-color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .class-block {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      line-height: 1.25;
+    }
+
+    .class-title {
+      font-weight: 700;
+      font-size: 10px;
+      color: #333333;
+    }
+
+    .class-room {
+      font-size: 8.5px;
+      color: #777777;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    /* Asignaturas Virtuales */
+    .virtuales-container {
+      margin-top: 18px;
+      padding-top: 4px;
+    }
+
+    .virtuales-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #2b2b2b;
+      margin-bottom: 8px;
+    }
+
+    .virtuales-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .virtuales-item {
+      font-size: 11.5px;
+      color: #444444;
+      margin-bottom: 4px;
+      line-height: 1.4;
+    }
+
+    .virtuales-item strong {
+      color: #2b2b2b;
+      font-weight: 700;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: #4a4d52;
+      color: #d1d4d8;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      font-size: 11px;
+      gap: 10px;
+    }
+
+    .gst-pill {
+      background-color: #ffffff;
+      color: #333333;
+      font-weight: 900;
+      font-size: 10.5px;
+      padding: 1px 7px;
+      border-radius: 10px;
+      letter-spacing: 0.5px;
+      font-family: Arial, sans-serif;
+    }
+
+    .footer-text {
+      color: #ffffff;
+      font-weight: 400;
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header Navigation -->
+  <header class="top-header">
+    <div class="top-header-left">
+      <a href="#" class="inacap-logo">
+        <span class="inacap-badge">inacap</span>
+      </a>
+      <span class="header-portal-title">Intranet Estudiante</span>
+    </div>
+    <div class="top-header-right">
+      <span>VICENTE ANTONIO SÁNCHEZ CORTÉS</span>
+      <div class="user-actions">
+        <!-- User icon -->
+        <button class="icon-btn" title="Perfil">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+          </svg>
+        </button>
+        <!-- Power / Logout icon -->
+        <button class="icon-btn" title="Cerrar sesión">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-wrapper">
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb">
+      <a href="#">Intranet Estudiante</a>
+      <span>&gt;</span>
+      <span class="active">Información Académica</span>
+    </nav>
+
+    <!-- Resumen Académico Card -->
+    <section class="card-panel">
+      <div class="card-header">
+        <div class="card-title-group">
+          <h1 class="card-title">Resumen Académico</h1>
+          <span class="card-title-separator">|</span>
+          <span class="card-period">Primavera 2026</span>
+          <a class="link-ver-horario" href="#horario">Ver Horario</a>
+        </div>
+        <button class="btn-cambiar">Cambiar carrera y/o periodo</button>
+      </div>
+
+      <table class="resumen-table">
+        <thead>
+          <tr>
+            <th class="col-ramo"></th>
+            <th class="col-nota">
+              ÚLT. NOTA
+              <span style="display:inline-block; margin-left:2px; vertical-align:middle;">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="#888">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                </svg>
+              </span>
+            </th>
+            <th class="col-prom">PROM CURSO<br>ÚLT NOTA</th>
+            <th class="col-asistencia">ASISTENCIA EN<br>BASE A CLASES REALIZADAS</th>
+            <th class="col-docente">DOCENTE</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <!-- 1. Contabilidad Avanzada -->
+          <tr class="ramo-row" data-ramo="contabilidad">
+            <td class="col-ramo">
+              <div class="ramo-nombre">Contabilidad Avanzada</div>
+              <div class="ramo-codigo">ACCN02</div>
+            </td>
+            <td class="col-nota">
+              <div class="nota-badge">
+                <span>7.0</span>
+                <div class="info-dot-wrap">
+                  <span class="info-dot">i</span>
+                  <div class="tooltip-box">Presentaciones/ Exposiciones</div>
+                </div>
+              </div>
+            </td>
+            <td class="col-prom">
+              <div class="promedio-val">5.8</div>
+            </td>
+            <td class="col-asistencia">
+              <div class="asistencia-container">
+                <div class="asistencia-header">
+                  <span class="asistencia-porcentaje">89%</span>
+                </div>
+                <div class="progress-bar-bg">
+                  <div class="progress-bar-fill" style="width: 89%;"></div>
+                </div>
+                <div class="asistencia-subtext">80 hrs presente / 108 hrs de avance de clases</div>
+              </div>
+            </td>
+            <td class="col-docente">
+              <div class="docente-cell">
+                <div class="docente-avatar">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                  </svg>
+                </div>
+                <div class="docente-info">
+                  <span class="docente-nombre">Salim Gilberto Vargas Argandoña</span>
+                  <a href="mailto:salim.vargas@inacapmail.cl" class="docente-email">salim.vargas@inacapmail.cl</a>
+                </div>
+              </div>
+            </td>
+          </tr>
+
+          <!-- 2. Control Interno -->
+          <tr class="ramo-row" data-ramo="control">
+            <td class="col-ramo">
+              <div class="ramo-nombre">Control Interno</div>
+              <div class="ramo-codigo">ACCI01</div>
+            </td>
+            <td class="col-nota">
+              <div class="nota-badge">
+                <span>5.9</span>
+                <div class="info-dot-wrap">
+                  <span class="info-dot">i</span>
+                  <div class="tooltip-box">Informe de taller</div>
+                </div>
+              </div>
+            </td>
+            <td class="col-prom">
+              <div class="promedio-val">6.1</div>
+            </td>
+            <td class="col-asistencia">
+              <div class="asistencia-container">
+                <div class="asistencia-header">
+                  <span class="asistencia-porcentaje">94%</span>
+                </div>
+                <div class="progress-bar-bg">
+                  <div class="progress-bar-fill" style="width: 94%;"></div>
+                </div>
+                <div class="asistencia-subtext">68 hrs presente / 72 hrs de avance de clases</div>
+              </div>
+            </td>
+            <td class="col-docente">
+              <div class="docente-cell">
+                <div class="docente-avatar">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                  </svg>
+                </div>
+                <div class="docente-info">
+                  <span class="docente-nombre">Salim Gilberto Vargas Argandoña</span>
+                  <a href="mailto:salim.vargas@inacapmail.cl" class="docente-email">salim.vargas@inacapmail.cl</a>
+                </div>
+              </div>
+            </td>
+          </tr>
+
+          <!-- 3. Estadística -->
+          <tr class="ramo-row" data-ramo="estadistica">
+            <td class="col-ramo">
+              <div class="ramo-nombre">Estadística</div>
+              <div class="ramo-codigo">CBET01</div>
+            </td>
+            <td class="col-nota">
+              <div class="nota-badge">
+                <span>5.9</span>
+                <div class="info-dot-wrap">
+                  <span class="info-dot">i</span>
+                  <div class="tooltip-box">Aprendizaje Basado en Investigación</div>
+                </div>
+              </div>
+            </td>
+            <td class="col-prom">
+              <div class="promedio-val">4.4</div>
+            </td>
+            <td class="col-asistencia">
+              <div class="asistencia-container">
+                <div class="asistencia-header">
+                  <span class="asistencia-porcentaje">83%</span>
+                </div>
+                <div class="progress-bar-bg">
+                  <div class="progress-bar-fill" style="width: 83%;"></div>
+                </div>
+                <div class="asistencia-subtext">59 hrs presente / 72 hrs de avance de clases</div>
+              </div>
+            </td>
+            <td class="col-docente">
+              <div class="docente-cell">
+                <div class="docente-avatar">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                  </svg>
+                </div>
+                <div class="docente-info">
+                  <span class="docente-nombre">Rosa De Lourdes Carmona Arredondo</span>
+                  <a href="mailto:rosa.carmona@inacapmail.cl" class="docente-email">rosa.carmona@inacapmail.cl</a>
+                </div>
+              </div>
+            </td>
+          </tr>
+
+          <!-- 4. Renta a grandes contribuyentes -->
+          <tr class="ramo-row" data-ramo="renta">
+            <td class="col-ramo">
+              <div class="ramo-nombre">Renta a grandes contribuyentes</div>
+              <div class="ramo-codigo">ACTR03</div>
+            </td>
+            <td class="col-nota">
+              <div class="nota-badge">
+                <span>4.0</span>
+                <div class="info-dot-wrap">
+                  <span class="info-dot">i</span>
+                  <div class="tooltip-box">Prueba tipo test</div>
+                </div>
+              </div>
+            </td>
+            <td class="col-prom">
+              <div class="promedio-val">5.6</div>
+            </td>
+            <td class="col-asistencia">
+              <div class="asistencia-container">
+                <div class="asistencia-header">
+                  <span class="asistencia-porcentaje">85%</span>
+                </div>
+                <div class="progress-bar-bg">
+                  <div class="progress-bar-fill" style="width: 85%;"></div>
+                </div>
+                <div class="asistencia-subtext">46 hrs presente / 54 hrs de avance de clases</div>
+              </div>
+            </td>
+            <td class="col-docente">
+              <div class="docente-cell">
+                <div class="docente-avatar">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                  </svg>
+                </div>
+                <div class="docente-info">
+                  <span class="docente-nombre">Roberto Antonio Cancino Padilla</span>
+                  <a href="mailto:roberto.cancino@inacapmail.cl" class="docente-email">roberto.cancino@inacapmail.cl</a>
+                </div>
+              </div>
+            </td>
+          </tr>
+
+          <!-- 5. Gestión De Costos -->
+          <tr class="ramo-row" data-ramo="costos">
+            <td class="col-ramo">
+              <div class="ramo-nombre">Gestión De Costos</div>
+              <div class="ramo-codigo">ACCP01</div>
+            </td>
+            <td class="col-nota">
+              <div class="nota-badge">
+                <span>7.0</span>
+                <div class="info-dot-wrap">
+                  <span class="info-dot">i</span>
+                  <div class="tooltip-box">Presentaciones/ Exposiciones</div>
+                </div>
+              </div>
+            </td>
+            <td class="col-prom">
+              <div class="promedio-val">4.6</div>
+            </td>
+            <td class="col-asistencia">
+              <div class="asistencia-container">
+                <div class="asistencia-header">
+                  <span class="asistencia-porcentaje">94%</span>
+                </div>
+                <div class="progress-bar-bg">
+                  <div class="progress-bar-fill" style="width: 94%;"></div>
+                </div>
+                <div class="asistencia-subtext">34 hrs presente / 72 hrs de avance de clases</div>
+              </div>
+            </td>
+            <td class="col-docente">
+              <div class="docente-cell">
+                <div class="docente-avatar">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                  </svg>
+                </div>
+                <div class="docente-info">
+                  <span class="docente-nombre">Jonathan Andres Farias Acevedo</span>
+                  <a href="mailto:jonathan.farias06@inacapmail.cl" class="docente-email">jonathan.farias06@inacapmail.cl</a>
+                </div>
+              </div>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Detalle del Ramo Card (Se abre al presionar un ramo) -->
+    <section class="detalle-ramo-card" id="detalle-ramo-card">
+      <div class="detalle-header">
+        <h2 class="detalle-title" id="detalle-ramo-titulo">Estadística</h2>
+        <div class="detalle-header-right">
+          <span class="badge-proxima-eval" id="detalle-proxima-eval">Su próxima evaluación es dentro de 1 dias</span>
+          <button class="btn-close-detalle" id="btn-close-detalle" title="Cerrar detalle">&times;</button>
+        </div>
+      </div>
+
+      <!-- Detalle Tabs -->
+      <div class="detalle-tabs-container">
+        <button class="detalle-tab-btn active" data-tab="tab-notas">Notas</button>
+        <button class="detalle-tab-btn" data-tab="tab-asistencia">Asistencia</button>
+        <button class="detalle-tab-btn" data-tab="tab-companeros">Compañeros</button>
+      </div>
+
+      <!-- Tab: Notas -->
+      <div class="tab-content active" id="tab-notas">
+        <div class="detalle-meta-row">
+          <span class="detalle-meta-docente" id="detalle-docente-label">Docente: Rosa De Lourdes Carmona Arredondo</span>
+          <span class="detalle-meta-fecha" id="detalle-fecha-label">Fecha Última Clase: 21-12-2026</span>
+        </div>
+
+        <table class="evaluaciones-table">
+          <thead>
+            <tr>
+              <th style="width: 13%;">NRO EVALUACIÓN</th>
+              <th style="width: 38%;">DESCRIPCIÓN</th>
+              <th style="width: 12%;">PONDERACIÓN</th>
+              <th style="width: 13%;">FECHA</th>
+              <th style="width: 8%;">NOTA</th>
+              <th style="width: 16%;">PROMEDIO NOTA CURSO</th>
+            </tr>
+          </thead>
+          <tbody id="evaluaciones-tbody">
+            <!-- Rellenado dinámicamente con nota 7.0 a todas -->
+          </tbody>
+        </table>
+
+        <div class="detalle-summary-footer">
+          <div class="detalle-summary-text" id="detalle-summary-text">
+            Nota Presentación (100%): 7.0 | Nota Examen: S/D | Nota Final: 7.0 | Porcentaje Asistencia: 61% | Situación Final: En Curso
+          </div>
+          <button class="btn-imprimir" onclick="window.print();">
+            <svg viewBox="0 0 24 24">
+              <path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/>
+            </svg>
+            Imprimir
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab: Asistencia -->
+      <div class="tab-content" id="tab-asistencia">
+        <div class="detalle-meta-row">
+          <span class="detalle-meta-docente" id="detalle-asist-resumen">Asistencia actual: 61% (33 hrs presente / 54 hrs de avance)</span>
+          <span class="detalle-meta-fecha">Estado: Regular</span>
+        </div>
+        <p style="font-size: 11.5px; color: #666; margin-top: 8px;">
+          Registro de asistencia sincronizado con el avance lectivo institucional.
+        </p>
+      </div>
+
+      <!-- Tab: Compañeros -->
+      <div class="tab-content" id="tab-companeros">
+        <div class="detalle-meta-row">
+          <span class="detalle-meta-docente">Sección: 001D</span>
+          <span class="detalle-meta-fecha">Total Estudiantes: 28</span>
+        </div>
+        <p style="font-size: 11.5px; color: #666; margin-top: 8px;">
+          Listado de compañeros de sección disponible en el directorio de la asignatura.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- Horario Card -->
+    <section class="card-panel" id="horario">
+      <div class="card-header">
+        <div class="card-title-group" style="align-items: center;">
+          <h2 class="card-title">Horario</h2>
+          <span class="card-title-separator">|</span>
+          <button class="btn-hoy" id="btn-hoy" title="Ir a la semana actual">Hoy</button>
+        </div>
+        <div class="horario-nav">
+          <span class="horario-fecha" id="horario-fecha">16 - 21 nov. 2026</span>
+          <button class="nav-circle-btn" id="btn-prev-week" title="Semana anterior">&lt;</button>
+          <button class="nav-circle-btn" id="btn-next-week" title="Semana siguiente">&gt;</button>
+        </div>
+      </div>
+
+      <!-- Schedule Table -->
+      <table class="horario-grid-table">
+        <thead>
+          <tr id="table-header-row">
+            <th class="col-time"></th>
+            <th id="th-day-0">LUNES 16</th>
+            <th id="th-day-1">MARTES 17</th>
+            <th id="th-day-2">MIÉRCOLES 18</th>
+            <th id="th-day-3">JUEVES 19</th>
+            <th id="th-day-4">VIERNES 20</th>
+            <th id="th-day-5">SÁBADO 21</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <!-- 08:30 - 09:15 -->
+          <tr>
+            <td class="col-time-cell">08:30 - 09:15</td>
+            <td>
+              <div class="class-block">
+                <span class="class-title">Gestión de Costos</span>
+                <span class="class-room">AULA 503</span>
+              </div>
+            </td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+
+          <!-- 09:15 - 10:00 -->
+          <tr>
+            <td class="col-time-cell">09:15 - 10:00</td>
+            <td>
+              <div class="class-block">
+                <span class="class-title">Gestión de Costos</span>
+                <span class="class-room">AULA 503</span>
+              </div>
+            </td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+
+          <!-- 10:00 - 10:45 -->
+          <tr>
+            <td class="col-time-cell">10:00 - 10:45</td>
+            <td></td>
+            <td>
+              <div class="class-block">
+                <span class="class-title">Renta a grandes contribuyentes</span>
+                <span class="class-room">AULA 307</span>
+              </div>
+            </td>
+            <td>
+              <div class="class-block">
+                <span class="class-title">Renta a grandes contribuyentes</span>
+                <span class="class-room">AULA 318</span>
+              </div>
+            </td>
+            <td>
+              <div class="class-block">
+                <span class="class-title">Control Interno</span>
+                <span class="class-room">AULA 116</span>
+              </div>
+            </td>
+            <td></td>
+            <td></td>
+          </tr>
+
+          <!-- 11:00 - 11:45 -->
+          <tr>
+            <td class="col-time-cell">11:00 - 11:45</td>
+            <td></td>
+            <td>
+              <div class="class-block">
+                <span class="class-title">Renta a grandes contribuyentes</span>
+                <span class="class-room">AULA 307</span>
+              </div>
+            </td>
+            <td>
+              <div class="class-block">
+                <span class="class-title">Renta a grandes contribuyentes</span>
+                <span class="class-room">AULA 318</span>
+              </div>
+            </td>
+            <td>
+              <div class="class-block">
+                <span class="class-title">Control Interno</span>
+                <span class="class-room">AULA 116</span>
+              </div>
+            </td>
+            <td></td>
+            <td></td>
+          </tr>
+
+          <!-- 11:45 - 12:30 -->
+          <tr>
+            <td class="col-time-cell">11:45 - 12:30</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>
+              <div class="class-block">
+                <span class="class-title">Control Interno</span>
+                <span class="class-room">AULA 116</span>
+              </div>
+            </td>
+            <td></td>
+            <td></td>
+          </tr>
+
+          <!-- 12:30 - 13:15 -->
+          <tr>
+            <td class="col-time-cell">12:30 - 13:15</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>
+              <div class="class-block">
+                <span class="class-title">Control Interno</span>
+                <span class="class-room">AULA 116</span>
+              </div>
+            </td>
+            <td></td>
+            <td></td>
+          </tr>
+
+          <!-- 13:30 - 14:15 -->
+          <tr>
+            <td class="col-time-cell">13:30 - 14:15</td>
+            <td></td>
+            <td>
+              <div class="class-block">
+                <span class="class-title">Contabilidad Avanzada</span>
+                <span class="class-room">AULA 211</span>
+              </div>
+            </td>
+            <td>
+              <div class="class-block">
+                <span class="class-title">Contabilidad Avanzada</span>
+                <span class="class-room">AULA 101</span>
+              </div>
+            </td>
+            <td>
+              <div class="class-block">
+                <span class="class-title">Estadística</span>
+                <span class="class-room">AULA 312</span>
+              </div>
+            </td>
+            <td></td>
+            <td></td>
+          </tr>
+
+          <!-- 14:15 - 15:00 -->
+          <tr>
+            <td class="col-time-cell">14:15 - 15:00</td>
+            <td></td>
+            <td>
+              <div class="class-block">
+                <span class="class-title">Contabilidad Avanzada</span>
+                <span class="class-room">AULA 211</span>
+              </div>
+            </td>
+            <td>
+              <div class="class-block">
+                <span class="class-title">Contabilidad Avanzada</span>
+                <span class="class-room">AULA 101</span>
+              </div>
+            </td>
+            <td>
+              <div class="class-block">
+                <span class="class-title">Estadística</span>
+                <span class="class-room">AULA 312</span>
+              </div>
+            </td>
+            <td></td>
+            <td></td>
+          </tr>
+
+          <!-- 15:00 - 15:45 -->
+          <tr>
+            <td class="col-time-cell">15:00 - 15:45</td>
+            <td>
+              <div class="class-block">
+                <span class="class-title">Estadística</span>
+                <span class="class-room">AULA 312</span>
+              </div>
+            </td>
+            <td>
+              <div class="class-block">
+                <span class="class-title">Contabilidad Avanzada</span>
+                <span class="class-room">AULA 211</span>
+              </div>
+            </td>
+            <td>
+              <div class="class-block">
+                <span class="class-title">Contabilidad Avanzada</span>
+                <span class="class-room">AULA 101</span>
+              </div>
+            </td>
+            <td>
+              <div class="class-block">
+                <span class="class-title">Estadística</span>
+                <span class="class-room">AULA 312</span>
+              </div>
+            </td>
+            <td></td>
+            <td></td>
+          </tr>
+
+          <!-- 16:00 - 16:45 -->
+          <tr>
+            <td class="col-time-cell">16:00 - 16:45</td>
+            <td>
+              <div class="class-block">
+                <span class="class-title">Estadística</span>
+                <span class="class-room">AULA 312</span>
+              </div>
+            </td>
+            <td></td>
+            <td>
+              <div class="class-block">
+                <span class="class-title">Contabilidad Avanzada</span>
+                <span class="class-room">AULA 101</span>
+              </div>
+            </td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+
+          <!-- 16:45 - 17:30 -->
+          <tr>
+            <td class="col-time-cell">16:45 - 17:30</td>
+            <td>
+              <div class="class-block">
+                <span class="class-title">Estadística</span>
+                <span class="class-room">AULA 312</span>
+              </div>
+            </td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+
+          <!-- 17:30 - 18:15 -->
+          <tr>
+            <td class="col-time-cell">17:30 - 18:15</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+
+          <!-- 18:30 - 19:10 -->
+          <tr>
+            <td class="col-time-cell">18:30 - 19:10</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+
+          <!-- 19:10 - 19:50 -->
+          <tr>
+            <td class="col-time-cell">19:10 - 19:50</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+
+          <!-- 19:50 - 20:30 -->
+          <tr>
+            <td class="col-time-cell">19:50 - 20:30</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+
+          <!-- 20:30 - 21:10 -->
+          <tr>
+            <td class="col-time-cell">20:30 - 21:10</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+
+          <!-- 21:10 - 21:50 -->
+          <tr>
+            <td class="col-time-cell">21:10 - 21:50</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+
+          <!-- 21:50 - 22:30 -->
+          <tr>
+            <td class="col-time-cell">21:50 - 22:30</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+
+        </tbody>
+      </table>
+
+      <!-- Asignaturas Virtuales -->
+      <div class="virtuales-container">
+        <h3 class="virtuales-title">Asignaturas Virtuales</h3>
+        <ul class="virtuales-list">
+          <li class="virtuales-item"><strong>Contabilidad Avanzada:</strong> 1 horas online en la semana</li>
+          <li class="virtuales-item"><strong>Gestión de Costos:</strong> 2 horas online en la semana</li>
+          <li class="virtuales-item"><strong>Estadística:</strong> 1 horas online en la semana</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <span class="gst-pill">GST</span>
+    <span class="footer-text">Gerencia de Sistemas y Tecnologías</span>
+  </footer>
+
+  <!-- Scripts: Detalle de Ramos y Navegación de Semanas -->
+  <script>
+    (function() {
+      // ==========================================
+      // DATOS DE CADA RAMO (CON NOTA 7.0 A TODAS)
+      // ==========================================
+      const ramosData = {
+        estadistica: {
+          titulo: "Estadística",
+          docente: "Docente: Rosa De Lourdes Carmona Arredondo",
+          fechaFin: "Fecha Última Clase: 21-12-2026",
+          proximaEval: "",
+          asistencia: "83%",
+          asistenciaDetalle: "59 hrs presente / 72 hrs de avance de clases",
+          presPct: "75%",
+          notaPres: "5.5",
+          notaExamen: "5.5",
+          notaFinal: "5.5",
+          situacionFinal: "APROBADO",
+          evaluaciones: [
+            { nro: 1, desc: "Prueba tipo test", pond: "20%", fecha: "14-09-2026", nota: "4.0", prom: "2.7" },
+            { nro: 2, desc: "Prueba tipo test", pond: "20%", fecha: "02-11-2026", nota: "5.3", prom: "3.2" },
+            { nro: 3, desc: "Aprendizaje Basado en Investigación", pond: "20%", fecha: "23-11-2026", nota: "6.5", prom: "3.8" },
+            { nro: 4, desc: "Aprendizaje Basado en Investigación", pond: "40%", fecha: "14-12-2026", nota: "5.9", prom: "4.1" }
+          ]
+        },
+        contabilidad: {
+          titulo: "Contabilidad Avanzada",
+          docente: "Docente: Salim Gilberto Vargas Argandoña",
+          fechaFin: "Fecha Última Clase: 23-12-2026",
+          proximaEval: "",
+          asistencia: "89%",
+          asistenciaDetalle: "80 hrs presente / 108 hrs de avance de clases",
+          presPct: "75%",
+          notaPres: "6.1",
+          notaExamen: "6.1",
+          notaFinal: "6.1",
+          situacionFinal: "APROBADO",
+          evaluaciones: [
+            { nro: 1, desc: "Trabajo colaborativo", pond: "15%", fecha: "15-09-2026", nota: "7.0", prom: "5.7" },
+            { nro: 2, desc: "Trabajo colaborativo", pond: "25%", fecha: "20-10-2026", nota: "4.3", prom: "5.5" },
+            { nro: 3, desc: "Trabajo colaborativo", pond: "25%", fecha: "17-11-2026", nota: "6.2", prom: "5.8" },
+            { nro: 4, desc: "Presentaciones/ Exposiciones", pond: "35%", fecha: "09-12-2026", nota: "7.0", prom: "6.0" }
+          ]
+        },
+        control: {
+          titulo: "Control Interno",
+          docente: "Docente: Salim Gilberto Vargas Argandoña",
+          fechaFin: "Fecha Última Clase: 10-12-2026",
+          proximaEval: "",
+          asistencia: "94%",
+          asistenciaDetalle: "68 hrs presente / 72 hrs de avance de clases",
+          presPct: "75%",
+          notaPres: "5.4",
+          notaExamen: "5.4",
+          notaFinal: "5.4",
+          situacionFinal: "APROBADO",
+          evaluaciones: [
+            { nro: 1, desc: "Prueba tipo test", pond: "15%", fecha: "10-09-2026", nota: "4.0", prom: "6.1" },
+            { nro: 2, desc: "Presentaciones/ Exposiciones", pond: "25%", fecha: "15-10-2026", nota: "6.0", prom: "5.9" },
+            { nro: 3, desc: "Método de casos", pond: "30%", fecha: "12-11-2026", nota: "5.0", prom: "6.0" },
+            { nro: 4, desc: "Informe de taller", pond: "30%", fecha: "19-11-2026", nota: "5.9", prom: "6.2" }
+          ]
+        },
+        renta: {
+          titulo: "Renta a grandes contribuyentes",
+          docente: "Docente: Roberto Antonio Cancino Padilla",
+          fechaFin: "Fecha Última Clase: 15-12-2026",
+          proximaEval: "",
+          asistencia: "85%",
+          asistenciaDetalle: "46 hrs presente / 54 hrs de avance de clases",
+          presPct: "75%",
+          notaPres: "4.4",
+          notaExamen: "4.4",
+          notaFinal: "4.4",
+          situacionFinal: "APROBADO",
+          evaluaciones: [
+            { nro: 1, desc: "Presentaciones/ Exposiciones", pond: "20%", fecha: "08-09-2026", nota: "5.0", prom: "5.6" },
+            { nro: 2, desc: "Informe de Trabajo", pond: "40%", fecha: "21-10-2026", nota: "4.8", prom: "5.4" },
+            { nro: 3, desc: "Prueba tipo test", pond: "40%", fecha: "02-12-2026", nota: "4.0", prom: "5.7" }
+          ]
+        },
+        costos: {
+          titulo: "Gestión De Costos",
+          docente: "Docente: Jonathan Andres Farias Acevedo",
+          fechaFin: "Fecha Última Clase: 23-12-2026",
+          proximaEval: "",
+          asistencia: "94%",
+          asistenciaDetalle: "34 hrs presente / 72 hrs de avance de clases",
+          presPct: "75%",
+          notaPres: "6.2",
+          notaExamen: "6.4",
+          notaFinal: "6.3",
+          situacionFinal: "APROBADO",
+          evaluaciones: [
+            { nro: 1, desc: "Informe de Trabajo", pond: "15%", fecha: "30-09-2026", nota: "5.1", prom: "3.4" },
+            { nro: 2, desc: "Prueba tipo test", pond: "15%", fecha: "04-11-2026", nota: "4.2", prom: "3.8" },
+            { nro: 3, desc: "Informe de Trabajo", pond: "30%", fecha: "25-11-2026", nota: "6.7", prom: "4.2" },
+            { nro: 4, desc: "Presentaciones/ Exposiciones", pond: "40%", fecha: "02-12-2026", nota: "7.0", prom: "4.5" }
+          ]
+        }
+      };
+
+      // Elementos del DOM del detalle
+      const detalleCard = document.getElementById('detalle-ramo-card');
+      const detalleTitulo = document.getElementById('detalle-ramo-titulo');
+      const detalleProxima = document.getElementById('detalle-proxima-eval');
+      const detalleDocente = document.getElementById('detalle-docente-label');
+      const detalleFecha = document.getElementById('detalle-fecha-label');
+      const detalleTbody = document.getElementById('evaluaciones-tbody');
+      const detalleSummary = document.getElementById('detalle-summary-text');
+      const detalleAsistResumen = document.getElementById('detalle-asist-resumen');
+      const btnCloseDetalle = document.getElementById('btn-close-detalle');
+      const rows = document.querySelectorAll('.ramo-row');
+
+      let currentSelectedRamo = null;
+
+      function abrirDetalleRamo(ramoKey) {
+        const data = ramosData[ramoKey];
+        if (!data) return;
+
+        // Actualizar datos
+        detalleTitulo.textContent = data.titulo;
+        if (data.proximaEval) {
+          detalleProxima.textContent = data.proximaEval;
+          detalleProxima.style.display = 'inline-block';
+        } else {
+          detalleProxima.style.display = 'none';
+        }
+        detalleDocente.textContent = data.docente;
+        detalleFecha.textContent = data.fechaFin;
+        detalleAsistResumen.textContent = `Asistencia actual: ${data.asistencia} (${data.asistenciaDetalle})`;
+        const presPct = data.presPct || '100%';
+        const notaPres = data.notaPres || '7.0';
+        const notaExamen = data.notaExamen || 'S/D';
+        const notaFinal = data.notaFinal || '7.0';
+        const situacionFinal = data.situacionFinal || 'En Curso';
+        detalleSummary.textContent = `Nota Presentación (${presPct}): ${notaPres} | Nota Examen: ${notaExamen} | Nota Final: ${notaFinal} | Porcentaje Asistencia: ${data.asistencia} | Situación Final: ${situacionFinal}`;
+
+        // Renderizar evaluaciones con 7.0 en todas
+        detalleTbody.innerHTML = '';
+        data.evaluaciones.forEach(ev => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${ev.nro}</td>
+            <td>${ev.desc}</td>
+            <td>${ev.pond}</td>
+            <td>${ev.fecha}</td>
+            <td class="col-eval-nota">${ev.nota}</td>
+            <td>${ev.prom}</td>
+          `;
+          detalleTbody.appendChild(tr);
+        });
+
+        // Mostrar tarjeta
+        detalleCard.style.display = 'block';
+
+        // Actualizar fila seleccionada
+        rows.forEach(r => {
+          if (r.getAttribute('data-ramo') === ramoKey) {
+            r.classList.add('row-selected');
+          } else {
+            r.classList.remove('row-selected');
+          }
+        });
+
+        currentSelectedRamo = ramoKey;
+
+        // Reset tab a Notas
+        switchDetalleTab('tab-notas');
+      }
+
+      function cerrarDetalle() {
+        detalleCard.style.display = 'none';
+        rows.forEach(r => r.classList.remove('row-selected'));
+        currentSelectedRamo = null;
+      }
+
+      // Event listeners para filas de la tabla
+      rows.forEach(row => {
+        row.addEventListener('click', function(e) {
+          // Prevenir apertura si se clickeó directamente un enlace de correo
+          if (e.target.tagName.toLowerCase() === 'a') return;
+
+          const ramoKey = this.getAttribute('data-ramo');
+          if (currentSelectedRamo === ramoKey && detalleCard.style.display === 'block') {
+            cerrarDetalle();
+          } else {
+            abrirDetalleRamo(ramoKey);
+          }
+        });
+      });
+
+      btnCloseDetalle.addEventListener('click', cerrarDetalle);
+
+      // Tabs del detalle
+      const tabButtons = document.querySelectorAll('.detalle-tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchDetalleTab(targetTabId) {
+        tabButtons.forEach(btn => {
+          if (btn.getAttribute('data-tab') === targetTabId) {
+            btn.classList.add('active');
+          } else {
+            btn.classList.remove('active');
+          }
+        });
+        tabContents.forEach(content => {
+          if (content.id === targetTabId) {
+            content.classList.add('active');
+          } else {
+            content.classList.remove('active');
+          }
+        });
+      }
+
+      tabButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+          const target = this.getAttribute('data-tab');
+          switchDetalleTab(target);
+        });
+      });
+
+      // ==========================================
+      // NAVEGACIÓN SEMANAL DEL HORARIO
+      // ==========================================
+      const monthNames = ['ene.', 'feb.', 'mar.', 'abr.', 'may.', 'jun.', 'jul.', 'ago.', 'sep.', 'oct.', 'nov.', 'dic.'];
+      const dayNames = ['LUNES', 'MARTES', 'MIÉRCOLES', 'JUEVES', 'VIERNES', 'SÁBADO'];
+
+      // Base: Lunes 16 Nov 2026 (Mes 0-indexado, 10 = Nov)
+      let currentMonday = new Date(2026, 10, 16);
+      const baseMonday = new Date(2026, 10, 16);
+
+      const dateLabelEl = document.getElementById('horario-fecha');
+      const btnPrev = document.getElementById('btn-prev-week');
+      const btnNext = document.getElementById('btn-next-week');
+      const btnHoy = document.getElementById('btn-hoy');
+
+      function updateWeekDisplay() {
+        const mon = new Date(currentMonday.getFullYear(), currentMonday.getMonth(), currentMonday.getDate());
+        const sat = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 5);
+
+        let label = '';
+        if (mon.getMonth() === sat.getMonth() && mon.getFullYear() === sat.getFullYear()) {
+          label = `${mon.getDate()} - ${sat.getDate()} ${monthNames[mon.getMonth()]} ${mon.getFullYear()}`;
+        } else if (mon.getFullYear() === sat.getFullYear()) {
+          label = `${mon.getDate()} ${monthNames[mon.getMonth()]} - ${sat.getDate()} ${monthNames[sat.getMonth()]} ${mon.getFullYear()}`;
+        } else {
+          label = `${mon.getDate()} ${monthNames[mon.getMonth()]} ${mon.getFullYear()} - ${sat.getDate()} ${monthNames[sat.getMonth()]} ${sat.getFullYear()}`;
+        }
+        dateLabelEl.textContent = label;
+
+        for (let i = 0; i < 6; i++) {
+          const d = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i);
+          const th = document.getElementById(`th-day-${i}`);
+          if (th) {
+            th.textContent = `${dayNames[i]} ${d.getDate()}`;
+          }
+        }
+      }
+
+      btnNext.addEventListener('click', function() {
+        currentMonday.setDate(currentMonday.getDate() + 7);
+        updateWeekDisplay();
+      });
+
+      btnPrev.addEventListener('click', function() {
+        currentMonday.setDate(currentMonday.getDate() - 7);
+        updateWeekDisplay();
+      });
+
+      btnHoy.addEventListener('click', function() {
+        currentMonday = new Date(baseMonday.getFullYear(), baseMonday.getMonth(), baseMonday.getDate());
+        updateWeekDisplay();
+      });
+
+      updateWeekDisplay();
+    })();
+  </script>
+
+</body>
+</html>
